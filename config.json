@@ -1,0 +1,29 @@
+{
+  "demo_mode": true,
+  "_readme": "Demo data for Laffet Sokkar portfolio prototype. Replace every value marked DEMO before commercial launch.",
+
+  "whatsapp": {
+    "display_number": "0100 000 0000",
+    "international_number": "",
+    "_note": "international_number empty = WhatsApp order DISABLED. Set it later WITHOUT plus or spaces, e.g. 201001234567 (Egyptian country code 20)."
+  },
+  "whatsapp_message": "أهلاً لفة سكر ❤️، حابب أستفسر عن المنيو والأسعار وأطلب أوردر.",
+
+  "social": {
+    "instagram_url": "",
+    "facebook_url": "",
+    "_note": "Empty = link hidden in footer until verified accounts exist."
+  },
+
+  "location": {
+    "area": "شربين - الدقهلية، مصر",
+    "delivery": "توصيل داخل شربين والمناطق المجاورة",
+    "hours": "يوميًا من 2:00 عصرًا حتى 11:00 مساءً",
+    "_note": "DEMO values — unverified."
+  },
+
+  "reviews": {
+    "show_section": false,
+    "_note": "Kept hidden until genuine customer reviews exist. Never fabricate testimonials."
+  }
+}
