@@ -553,6 +553,36 @@ section { padding: var(--s7) 0; }
 
 .toast.show { opacity: 1; }
 
+.brand-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo {
+  filter: brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(330deg);
+}
+
+.wa-float {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-end: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+  z-index: 150;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.wa-float:hover { background: var(--whatsapp-dark); transform: scale(1.06); }
+.wa-float:active { transform: scale(0.97); }
+.wa-float svg { width: 30px; height: 30px; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -574,6 +604,7 @@ section { padding: var(--s7) 0; }
   .menu-btn { display: grid; place-items: center; }
   section { padding: var(--s6) 0; }
   .hero { padding: var(--s5) 0; }
+  .brand-logo { height: 34px; }
 }
 
 @media (max-width: 480px) {
@@ -583,4 +614,5 @@ section { padding: var(--s7) 0; }
   .contact-card { padding: var(--s3); }
   .product-foot { flex-direction: column; align-items: stretch; }
   .order-btn { width: 100%; }
+  .brand-logo { height: 30px; }
 }

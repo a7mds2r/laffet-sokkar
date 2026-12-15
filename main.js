@@ -1,7 +1,8 @@
-/* لفة سكر — main.js (demo prototype) */
+/* لفة سكر — main.js
+   WhatsApp integration via central config: src/config/business.js
+   ⚠️ Demo number — replace businessConfig.whatsappNumber before commercial launch. */
 import { PRODUCTS, GALLERY } from "./products.js";
-
-const CONFIG_URL = "./config.json";
+import { businessConfig, whatsappMessages, waUrl, waOpen } from "./src/config/business.js";
 
 /* ---------- helpers ---------- */
 const $ = (sel) => document.querySelector(sel);
@@ -14,18 +15,13 @@ function showToast(msg) {
   t._timer = setTimeout(() => t.classList.remove("show"), 4000);
 }
 
-/* ---------- load config ---------- */
-let config = null;
-try {
-  config = await (await fetch(CONFIG_URL)).json();
-} catch {
-  showToast("تعذر تحميل ملف الإعداد config.json");
-}
+const waEnabled = businessConfig.whatsappEnabled && !!businessConfig.whatsappNumber;
+const DEMO_NUMBER = businessConfig.whatsappNumber === "201000000000";
 
-const waEnabled = !!(config?.whatsapp?.international_number);
-const waBase = waEnabled
-  ? `https://wa.me/${config.whatsapp.international_number}?text=${encodeURIComponent(config.whatsapp_message || "")}`
-  : null;
+/* Show demo notice unless number replaced */
+if (DEMO_NUMBER) {
+  $("#setupNote").hidden = false;
+}
 
 /* ---------- menu ---------- */
 const menuGrid = $("#menuGrid");
@@ -51,28 +47,43 @@ $("#galleryGrid").innerHTML = GALLERY.map((g) => `
   <img src="${g.src}" alt="${g.alt}" width="640" height="640" loading="lazy">
 `).join("");
 
-/* ---------- contact info from config ---------- */
-if (config?.location) {
-  $("#locValue").textContent = config.location.area || $("#locValue").textContent;
-  $("#hoursValue").textContent = config.location.hours || $("#hoursValue").textContent;
-  $("#deliveryValue").textContent = config.location.delivery || $("#deliveryValue").textContent;
-}
+/* ---------- contact info ---------- */
+const CONTACT = {
+  area: "شربين - الدقهلية، مصر",
+  delivery: "توصيل داخل شربين والمناطق المجاورة",
+  hours: "يوميًا من 2:00 عصرًا حتى 11:00 مساءً",
+};
+$("#locValue").textContent = CONTACT.area;
+$("#hoursValue").textContent = CONTACT.hours;
+$("#deliveryValue").textContent = CONTACT.delivery;
 
 /* ---------- WhatsApp actions ---------- */
-function waOpen(msg) {
-  if (!waEnabled) {
-    showToast("الطلب غير مفعّل حاليًا — الرقم الحقيقي لسه مش متضاف في config.json");
-    return;
-  }
-  window.open(`${waBase}${encodeURIComponent(msg)}`, "_blank", "noopener");
-}
+$("#waOrderBtn").addEventListener("click", () => {
+  waOpen(whatsappMessages.general);
+});
 
-$("#waOrderBtn").addEventListener("click", () => waOpen(""));
 menuGrid.addEventListener("click", (e) => {
   const btn = e.target.closest(".order-btn");
   if (!btn || btn.disabled) return;
-  waOpen(`أهلاً لفة سكر ❤️، حابب أطلب: ${btn.dataset.product}`);
+  waOpen(whatsappMessages.product(btn.dataset.product));
 });
+
+/* floating button */
+const waFloat = $("#waFloat");
+if (waEnabled) {
+  waFloat.href = waUrl(whatsappMessages.general);
+  waFloat.hidden = false;
+}
+
+/* footer social */
+const socials = document.querySelectorAll("[data-social]");
+for (const a of socials) {
+  const key = a.dataset.social;
+  if (key === "whatsapp" && waEnabled) {
+    a.href = waUrl(whatsappMessages.general);
+    a.removeAttribute("hidden");
+  }
+}
 
 /* ---------- mobile menu ---------- */
 const menuBtn = $("#menuBtn");
@@ -89,19 +100,6 @@ mobileMenu.addEventListener("click", (e) => {
   }
 });
 
-/* ---------- footer social links ---------- */
-if (config?.social) {
-  for (const a of document.querySelectorAll("[data-social]")) {
-    const key = a.dataset.social;
-    if (key === "whatsapp") {
-      if (waEnabled) { a.href = waBase; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("hidden"); }
-      continue;
-    }
-    const url = config.social[`${key}_url`];
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("hidden"); }
-  }
-}
-
 /* ---------- skip link ---------- */
 const skip = document.querySelector(".skip-link");
 skip.removeAttribute("hidden");
@@ -111,8 +109,3 @@ skip.addEventListener("blur", () => (skip.style.insetInlineStart = "-9999px"));
 
 /* ---------- year ---------- */
 $("#year").textContent = new Date().getFullYear();
-
-/* ---------- hide reviews section if configured ---------- */
-if (config?.reviews?.show_section === false) {
-  /* section stays visible with honest empty state — no change needed */
-}
