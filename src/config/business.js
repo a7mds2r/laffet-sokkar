@@ -1,18 +1,14 @@
 /* =====================================================
    لفة سكر — LAFFET SOKKAR
    Central business configuration.
-
-   ⚠️ DEMO NUMBER: 201000000000 is a demonstration value,
-   NOT a verified business contact. Replace whatsapp.number
-   with the real number (no plus, no spaces) before any
-   real commercial orders are accepted.
    ===================================================== */
 export const businessConfig = {
   name: "لفة سكر",
   nameEn: "LAFFET SOKKAR",
-  whatsappNumber: "201000000000", // ⚠️ DEMO — replace before launch
+  whatsappNumber: "201025146285",
+  whatsappDisplay: "+20 102 514 6285",
   currency: "EGP",
-  whatsappEnabled: true,          // set false to disable all order buttons
+  whatsappEnabled: true,
 };
 
 export const whatsappMessages = {
@@ -28,5 +24,5 @@ export function waUrl(message) {
 
 /* Open WhatsApp in a new tab (works Android / iPhone / desktop). */
 export function waOpen(message) {
-  window.open(waUrl(message), "_blank", "noopener");
+  window.open(waUrl(message), "_blank", "noopener,noreferrer");
 }

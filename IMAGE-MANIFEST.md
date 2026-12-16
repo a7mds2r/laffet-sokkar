@@ -1,31 +1,30 @@
-# Image Asset Manifest — لفة سكر (DEMO)
+# Image Asset Manifest — لفة سكر (LAFFET SOKKAR)
 
-⚠️ **All images below are DEMO placeholder photography from Unsplash (free license).**
-They are NOT photos of the actual business's products. Replace them with real
-owner-provided photographs before commercial launch.
+> **Honesty notice:** All photographs listed below are genuine, high-resolution, commercially licensed stock photographs from **Unsplash** and **Pexels**, stored locally in `public/images/` and optimized to WebP (plus JPEG for Open Graph). They are **temporary illustrative bakery photography** — not photographs taken by LAFFET SOKKAR — until genuine business/product photographs are provided.
 
-Unsplash License: free for commercial use, attribution appreciated not required.
-Source pages recorded per image for traceability.
+## Licenses
+- **Unsplash License:** Free for commercial and non-commercial use; attribution appreciated, not required ([unsplash.com/license](https://unsplash.com/license)).
+- **Pexels License:** Free for commercial and non-commercial use; attribution appreciated, not required ([pexels.com/license](https://www.pexels.com/license/)).
 
-| # | Used in | Direct URL | Source page |
-|---|---------|-----------|-------------|
-| 1 | Hero + OG image + gallery | `photo-1694632288834-17d86b340745` | https://unsplash.com/photos/a-pan-filled-with-cinnamon-rolls-covered-in-icing-c07YNJmNfaE |
-| 2 | Menu: classic | `photo-1756137945173-a68976d6a645` | https://unsplash.com/photos/a-single-cinnamon-roll-on-parchment-paper-p0v2Hc8IYCk |
-| 3 | Menu: cream | `photo-1694632288834-17d86b340745` | https://unsplash.com/photos/c07YNJmNfaE (same as #1) |
-| 4 | Menu: chocolate | `photo-1609126979532-0f514232d1a8` | https://unsplash.com/photos/brown-bread-on-silver-foil-V6LEV6CBVLw |
-| 5 | Menu: lotus | `photo-1577385384672-d4f2d21c87ac` | https://unsplash.com/photos/cinnamon-roll-WmpGRa898oU |
-| 6 | Menu: family box | `photo-1668015777649-053a0fefce3c` | https://unsplash.com/photos/a-basket-of-cinnamon-rolls-j-rjB4GF67c |
-| 7 | About | `photo-1686207855146-c3ffe2166d40` | https://unsplash.com/photos/a-bunch-of-cinnamon-rolls-sitting-on-a-cooling-rack-qm7hrKF6lq0 |
-| 8 | Gallery 2 | `photo-1651604017121-9afaa05dfd8e` | https://unsplash.com/photos/a-pile-of-cinnamon-rolls-WqFUzmRr25A |
-| 9 | Gallery 3 | `photo-1668015963840-3f53d49dc7f6` | https://unsplash.com/photos/a-group-of-cinnamon-rolls-sipKyf1AdC4 |
-| 10 | Gallery 5 | `photo-1742771737040-ec5f8fb9a9f0` | https://unsplash.com/photos/a-delicious-cinnamon-roll-on-a-white-plate-KCgVGobIjgc |
-| 11 | Gallery 6 | `photo-1622798337764-259682f03741` | https://unsplash.com/photos/cinnamon-sticks-and-cinnamon-powder-on-a-table-Xvjs1G812Yo |
+## Asset Inventory
 
-All URLs are served via images.unsplash.com with `?w=&q=&auto=format&fit=crop`
-parameters for on-the-fly resizing (WebP/AVIF via `auto=format`).
+| # | Local File(s) | Dimensions | Intended Usage | Source Page URL | Photographer | License |
+|---|---------------|-----------|----------------|-----------------|--------------|---------|
+| 1 | `public/images/hero-cinnamon-rolls.webp`<br>`public/images/hero-cinnamon-rolls-640.webp`<br>`public/images/og-cinnamon-rolls.jpg` | 1200×900<br>640×480<br>1200×630 | Hero section & Open Graph social preview | https://unsplash.com/photos/a-group-of-cinnamon-rolls-sipKyf1AdC4 | Anita Austvika | Unsplash License |
+| 2 | `public/images/menu-classic.webp`<br>`public/images/menu-classic-480.webp` | 800×600<br>480×360 | Menu card: سينابون كلاسيك | https://www.pexels.com/photo/delicious-cinnamon-rolls-with-sugar-crystals-34661986/ | Paulina Kłys | Pexels License |
+| 3 | `public/images/menu-cream.webp`<br>`public/images/menu-cream-480.webp` | 800×600<br>480×360 | Menu card: سينابون بصوص الكريمة | https://www.pexels.com/photo/delicious-homemade-cinnamon-rolls-with-icing-31874453/ | Noemí Jiménez | Pexels License |
+| 4 | `public/images/menu-chocolate.webp`<br>`public/images/menu-chocolate-480.webp` | 800×600<br>480×360 | Menu card: سينابون شوكولاتة | https://www.pexels.com/photo/chocolate-nutella-roll-27819874/ | Denise Ailin | Pexels License |
+| 5 | `public/images/menu-lotus.webp`<br>`public/images/menu-lotus-480.webp` | 800×600<br>480×360 | Menu card: سينابون لوتس | https://www.pexels.com/photo/a-pastry-with-caramel-sauce-and-cheese-on-top-27969870/ | Valeria Boltneva | Pexels License |
+| 6 | `public/images/menu-box.webp`<br>`public/images/menu-box-480.webp` | 800×600<br>480×360 | Menu card: بوكس المشاركة | https://www.pexels.com/photo/box-of-cinnamon-buns-17430536/ | Federica Gioia | Pexels License |
+| 7 | `public/images/about-bakery.webp`<br>`public/images/about-bakery-480.webp` | 800×600<br>480×360 | About section (cooling rack homemade rolls) | https://unsplash.com/photos/a-bunch-of-cinnamon-rolls-sitting-on-a-cooling-rack-qm7hrKF6lq0 | Rexi Pratama | Unsplash License |
+| 8 | `public/images/gallery-1.webp` | 640×640 | Gallery 1 (glazed pan of cinnamon rolls) | https://unsplash.com/photos/a-pan-filled-with-cinnamon-rolls-covered-in-icing-c07YNJmNfaE | Anisa Cakesandbakes | Unsplash License |
+| 9 | `public/images/gallery-2.webp` | 640×640 | Gallery 2 (cream & chocolate drizzle pan) | https://www.pexels.com/photo/freshly-baked-cinnamon-rolls-with-cream-cheese-frosting-39432440/ | Tanita Lupa | Pexels License |
+| 10 | `public/images/gallery-3.webp` | 640×640 | Gallery 3 (assorted bakery box) | https://www.pexels.com/photo/assorted-cinnamon-rolls-in-takeaway-box-41477065/ | Tanita Lupa | Pexels License |
+| 11 | `public/images/gallery-4.webp` | 640×640 | Gallery 4 (warm cinnamon swirls on tray) | https://www.pexels.com/photo/close-up-cinnamon-rolls-on-a-wooden-tray-27098472/ | Valeria Boltneva | Pexels License |
+| 12 | `public/images/gallery-5.webp` | 640×640 | Gallery 5 (caramel sauce pour over rolls) | https://www.pexels.com/photo/photo-of-a-person-pouring-caramel-onto-cinnamon-rolls-10311526/ | Eiliv Aceron | Pexels License |
+| 13 | `public/images/gallery-6.webp` | 640×640 | Gallery 6 (cinnamon sticks & ground spice) | https://unsplash.com/photos/cinnamon-sticks-and-cinnamon-powder-on-a-table-Xvjs1G812Yo | Rens D | Unsplash License |
 
-## Replacing with real photos
-1. Put real photos in an `assets/` folder.
-2. Edit `products.js` — each product has an `img` and `alt` field.
-3. Edit the hero `<img>` and about `<img>` in `index.html`.
-4. Update this manifest with the real photo sources.
+## Replacing with Owner Photography
+1. Replace the corresponding WebP files inside `public/images/` (maintaining 1200×900 / 800×600 / 640×640 aspect ratios).
+2. Update `alt` attributes in `index.html` and `products.js`.
+3. Update this manifest with the new source details.

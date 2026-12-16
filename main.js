@@ -1,50 +1,81 @@
 /* لفة سكر — main.js
-   WhatsApp integration via central config: src/config/business.js
-   ⚠️ Demo number — replace businessConfig.whatsappNumber before commercial launch. */
+   WhatsApp integration via central config: src/config/business.js */
 import { PRODUCTS, GALLERY } from "./products.js";
-import { businessConfig, whatsappMessages, waUrl, waOpen } from "./src/config/business.js";
+import { businessConfig, whatsappMessages, waUrl } from "./src/config/business.js";
 
 /* ---------- helpers ---------- */
 const $ = (sel) => document.querySelector(sel);
 
-function showToast(msg) {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove("show"), 4000);
+const waEnabled = businessConfig.whatsappEnabled && !!businessConfig.whatsappNumber;
+const generalWaHref = waEnabled ? waUrl(whatsappMessages.general) : "#contact";
+
+/* ---------- WhatsApp CTAs ---------- */
+function bindWhatsAppLink(el, message) {
+  if (!el) return;
+  if (waEnabled) {
+    el.href = waUrl(message);
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  } else {
+    el.href = "#contact";
+    el.removeAttribute("target");
+    el.removeAttribute("rel");
+  }
 }
 
-const waEnabled = businessConfig.whatsappEnabled && !!businessConfig.whatsappNumber;
-const DEMO_NUMBER = businessConfig.whatsappNumber === "201000000000";
+bindWhatsAppLink($("#navOrderBtn"), whatsappMessages.general);
+bindWhatsAppLink($("#heroOrderBtn"), whatsappMessages.general);
+bindWhatsAppLink($("#waOrderBtn"), whatsappMessages.general);
 
-/* Show demo notice unless number replaced */
-if (DEMO_NUMBER) {
-  $("#setupNote").hidden = false;
+const waFloat = $("#waFloat");
+if (waFloat) {
+  if (waEnabled) {
+    bindWhatsAppLink(waFloat, whatsappMessages.general);
+    waFloat.hidden = false;
+  } else {
+    waFloat.hidden = true;
+  }
 }
 
 /* ---------- menu ---------- */
 const menuGrid = $("#menuGrid");
-menuGrid.innerHTML = PRODUCTS.map((p) => `
+menuGrid.innerHTML = PRODUCTS.map((p) => {
+  const orderHref = waEnabled ? waUrl(whatsappMessages.product(p.name)) : "#contact";
+  const ctaAttr = waEnabled
+    ? `href="${orderHref}" target="_blank" rel="noopener noreferrer"`
+    : `href="#contact" aria-disabled="true"`;
+  return `
   <article class="product-card">
-    <img src="${p.img}" alt="${p.alt}" width="800" height="600" loading="lazy">
+    <div class="product-media">
+      <img
+        src="${p.img}"
+        srcset="${p.img480} 480w, ${p.img} 800w"
+        sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1024px) 45vw, 350px"
+        alt="${p.alt}"
+        width="800"
+        height="600"
+        loading="lazy"
+        decoding="async">
+    </div>
     <div class="product-body">
-      <span class="demo-tag">سعر وصورة تجريبية للعرض</span>
       <h3>${p.name}</h3>
       <p class="desc">${p.desc}</p>
       <div class="product-foot">
         <span class="price">${p.price} ج.م</span>
-        <button class="order-btn" data-product="${p.name}" ${waEnabled ? "" : "disabled"}>
+        <a class="order-btn" ${ctaAttr} data-product="${p.name}" aria-label="اطلب ${p.name} عبر واتساب">
           اطلب الآن
-        </button>
+        </a>
       </div>
     </div>
   </article>
-`).join("");
+`;
+}).join("");
 
 /* ---------- gallery ---------- */
 $("#galleryGrid").innerHTML = GALLERY.map((g) => `
-  <img src="${g.src}" alt="${g.alt}" width="640" height="640" loading="lazy">
+  <figure class="gallery-item">
+    <img src="${g.src}" alt="${g.alt}" width="640" height="640" loading="lazy" decoding="async">
+  </figure>
 `).join("");
 
 /* ---------- contact info ---------- */
@@ -57,22 +88,10 @@ $("#locValue").textContent = CONTACT.area;
 $("#hoursValue").textContent = CONTACT.hours;
 $("#deliveryValue").textContent = CONTACT.delivery;
 
-/* ---------- WhatsApp actions ---------- */
-$("#waOrderBtn").addEventListener("click", () => {
-  waOpen(whatsappMessages.general);
-});
-
-menuGrid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".order-btn");
-  if (!btn || btn.disabled) return;
-  waOpen(whatsappMessages.product(btn.dataset.product));
-});
-
-/* floating button */
-const waFloat = $("#waFloat");
-if (waEnabled) {
-  waFloat.href = waUrl(whatsappMessages.general);
-  waFloat.hidden = false;
+const waPhoneEl = $("#waPhoneValue");
+if (waPhoneEl) {
+  waPhoneEl.textContent = businessConfig.whatsappDisplay;
+  bindWhatsAppLink(waPhoneEl, whatsappMessages.general);
 }
 
 /* footer social */
@@ -80,7 +99,9 @@ const socials = document.querySelectorAll("[data-social]");
 for (const a of socials) {
   const key = a.dataset.social;
   if (key === "whatsapp" && waEnabled) {
-    a.href = waUrl(whatsappMessages.general);
+    a.href = generalWaHref;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
     a.removeAttribute("hidden");
   }
 }
@@ -97,6 +118,7 @@ mobileMenu.addEventListener("click", (e) => {
   if (e.target.closest("a")) {
     mobileMenu.classList.remove("open");
     menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "فتح القائمة");
   }
 });
 
