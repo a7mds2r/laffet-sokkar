@@ -14,12 +14,6 @@ A responsive, Arabic-language website for a homemade cinnamon roll business. Vis
 
 [View the full desktop page](screenshots/desktop-1440-full.png)
 
-### Mobile and Tablet
-
-| Mobile | Tablet |
-| --- | --- |
-| ![Mobile layout at 390 pixels](screenshots/mobile-390-full.png) | ![Tablet layout at 768 pixels](screenshots/tablet-768-full.png) |
-
 ## Features
 
 - Arabic right-to-left layout that adapts to different screen sizes.
@@ -28,17 +22,6 @@ A responsive, Arabic-language website for a homemade cinnamon roll business. Vis
 - A photo gallery and contact information covering location, opening hours, and delivery.
 - A mobile navigation menu and floating WhatsApp button.
 - A customer reviews section that displays a placeholder until reviews are available.
-
-## Menu
-
-| Photo | Product | Listed Price |
-| --- | --- | --- |
-| ![Classic cinnamon roll](public/images/menu-classic-480.webp) | Classic Cinnamon Roll | EGP 45 |
-| ![Cream-topped cinnamon roll](public/images/menu-cream-480.webp) | Cream Cinnamon Roll | EGP 55 |
-| ![Chocolate cinnamon roll](public/images/menu-chocolate-480.webp) | Chocolate Cinnamon Roll | EGP 65 |
-| ![Caramel-topped cinnamon roll](public/images/menu-lotus-480.webp) | Lotus Cinnamon Roll | EGP 75 |
-| ![Assorted cinnamon rolls](public/images/menu-box-480.webp) | Sharing Box | EGP 180 |
-
 The photos are illustrative stock images and may differ from the actual products. See the [image manifest](IMAGE-MANIFEST.md) for sources, photographer credits, and licenses.
 
 ## Run Locally
@@ -72,7 +55,7 @@ Open the address printed in the terminal. No build step is required.
 | [src/config/business.js](src/config/business.js) | Business name, WhatsApp number, messages, and the WhatsApp enable setting. |
 | [public/images](public/images) | Local bakery photos, smaller image variants, and the social sharing image. |
 | [public](public) | Logo and site icons. |
-| [screenshots](screenshots) | Website previews at desktop, tablet, and mobile sizes. |
+| [screenshots](screenshots) | Desktop website previews. |
 | [IMAGE-MANIFEST.md](IMAGE-MANIFEST.md) | Image credits, licenses, and replacement guidance. |
 | [vercel.json](vercel.json) | Vercel deployment configuration. |
 
