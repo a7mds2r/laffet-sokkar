@@ -6,6 +6,11 @@ import { businessConfig, whatsappMessages, waUrl } from "./src/config/business.j
 /* ---------- helpers ---------- */
 const $ = (sel) => document.querySelector(sel);
 
+/* Escape every value that reaches innerHTML, so a stray < or " in the data
+   can never become markup. Data is static today; this keeps it that way. */
+const esc = (v) =>
+  String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 const waEnabled = businessConfig.whatsappEnabled && !!businessConfig.whatsappNumber;
 const generalWaHref = waEnabled ? waUrl(whatsappMessages.general) : "#contact";
 
@@ -48,21 +53,21 @@ menuGrid.innerHTML = PRODUCTS.map((p) => {
   <article class="product-card">
     <div class="product-media">
       <img
-        src="${p.img}"
-        srcset="${p.img480} 480w, ${p.img} 800w"
+        src="${esc(p.img)}"
+        srcset="${esc(p.img480)} 480w, ${esc(p.img)} 800w"
         sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1024px) 45vw, 350px"
-        alt="${p.alt}"
+        alt="${esc(p.alt)}"
         width="800"
         height="600"
         loading="lazy"
         decoding="async">
     </div>
     <div class="product-body">
-      <h3>${p.name}</h3>
-      <p class="desc">${p.desc}</p>
+      <h3>${esc(p.name)}</h3>
+      <p class="desc">${esc(p.desc)}</p>
       <div class="product-foot">
-        <span class="price">${p.price} ج.م</span>
-        <a class="order-btn" ${ctaAttr} data-product="${p.name}" aria-label="اطلب ${p.name} عبر واتساب">
+        <span class="price">${esc(p.price)} ج.م</span>
+        <a class="order-btn" ${ctaAttr} data-product="${esc(p.name)}" aria-label="اطلب ${esc(p.name)} عبر واتساب">
           اطلب الآن
         </a>
       </div>
@@ -74,7 +79,7 @@ menuGrid.innerHTML = PRODUCTS.map((p) => {
 /* ---------- gallery ---------- */
 $("#galleryGrid").innerHTML = GALLERY.map((g) => `
   <figure class="gallery-item">
-    <img src="${g.src}" alt="${g.alt}" width="640" height="640" loading="lazy" decoding="async">
+    <img src="${esc(g.src)}" alt="${esc(g.alt)}" width="640" height="640" loading="lazy" decoding="async">
   </figure>
 `).join("");
 
@@ -90,7 +95,6 @@ $("#deliveryValue").textContent = CONTACT.delivery;
 
 const waPhoneEl = $("#waPhoneValue");
 if (waPhoneEl) {
-  waPhoneEl.textContent = businessConfig.whatsappDisplay;
   bindWhatsAppLink(waPhoneEl, whatsappMessages.general);
 }
 
@@ -109,17 +113,38 @@ for (const a of socials) {
 /* ---------- mobile menu ---------- */
 const menuBtn = $("#menuBtn");
 const mobileMenu = $("#mobileMenu");
-menuBtn.addEventListener("click", () => {
-  const open = mobileMenu.classList.toggle("open");
+
+function setMenuState(open) {
+  mobileMenu.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+}
+
+function closeMenu(returnFocus) {
+  if (!mobileMenu.classList.contains("open")) return;
+  setMenuState(false);
+  if (returnFocus) menuBtn.focus();
+}
+
+menuBtn.addEventListener("click", () => {
+  setMenuState(!mobileMenu.classList.contains("open"));
 });
+
+/* close after choosing a destination */
 mobileMenu.addEventListener("click", (e) => {
-  if (e.target.closest("a")) {
-    mobileMenu.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.setAttribute("aria-label", "فتح القائمة");
-  }
+  if (e.target.closest("a")) closeMenu(false);
+});
+
+/* Escape closes the menu and returns focus to its button */
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMenu(true);
+});
+
+/* a click/tap outside the menu closes it */
+document.addEventListener("click", (e) => {
+  if (!mobileMenu.classList.contains("open")) return;
+  if (menuBtn.contains(e.target) || mobileMenu.contains(e.target)) return;
+  closeMenu(false);
 });
 
 /* ---------- skip link ---------- */

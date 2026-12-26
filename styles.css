@@ -8,8 +8,8 @@
   --surface: #F3E7D8;        /* soft beige */
   --text: #33241D;           /* dark chocolate */
   --text-muted: #5F4A3F;     /* readable muted cocoa */
-  --whatsapp: #1F9D55;       /* accessible deep WhatsApp green */
-  --whatsapp-dark: #167E42;
+  --whatsapp: #167E42;       /* WhatsApp green, 5.1:1 with white text (WCAG AA) */
+  --whatsapp-dark: #11603A;
 
   --border: rgba(51, 36, 29, 0.10);
   --radius: 16px;
@@ -28,6 +28,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  scroll-padding-top: 88px; /* keeps anchored sections clear of the sticky header */
 }
 
 body {
@@ -551,7 +552,7 @@ section { padding: var(--s7) 0; }
 
 .footer-brand p { font-size: 14px; max-width: 32ch; }
 
-.site-footer h4 {
+.site-footer h3 {
   font-size: 15px;
   margin-bottom: var(--s2);
   color: var(--accent);
@@ -615,10 +616,6 @@ section { padding: var(--s7) 0; }
   display: block;
 }
 
-.footer-logo {
-  filter: brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(330deg);
-}
-
 .wa-float {
   position: fixed;
   bottom: 20px;
@@ -657,6 +654,7 @@ section { padding: var(--s7) 0; }
 
 @media (max-width: 768px) {
   .nav-links { display: none; }
+  .footer-bottom { padding-bottom: 60px; } /* clears the floating WhatsApp button */
   .menu-btn { display: grid; place-items: center; }
   section { padding: var(--s6) 0; }
   .hero { padding: var(--s5) 0; }
@@ -665,7 +663,7 @@ section { padding: var(--s7) 0; }
 
 @media (max-width: 540px) {
   .container { width: calc(100% - 32px); }
-  .nav-cta { padding: 8px 14px; font-size: 13px; }
+  .nav-cta { padding: 8px 14px; font-size: 13px; min-height: 44px; display: inline-flex; align-items: center; }
   .btn { width: 100%; justify-content: center; }
   .btn-row { flex-direction: column; }
   .contact-card { padding: var(--s3); }
@@ -674,3 +672,41 @@ section { padding: var(--s7) 0; }
   .order-btn { width: 100%; }
   .brand-logo { height: 30px; }
 }
+
+/* ---------- Legal / 404 pages ---------- */
+.legal-main { padding-block: var(--s6); }
+.legal {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+.legal h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  color: var(--primary);
+  margin-bottom: var(--s2);
+}
+.legal h2 {
+  font-size: clamp(18px, 3vw, 22px);
+  color: var(--primary);
+  margin: var(--s4) 0 var(--s1);
+}
+.legal p, .legal li { color: var(--text-muted); font-size: 15px; }
+.legal ul { padding-inline-start: 24px; }
+.legal li + li { margin-top: 8px; }
+.legal .updated { font-size: 13px; color: var(--text-muted); margin-bottom: var(--s3); }
+.legal a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+
+.center-page {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--s6) 0;
+}
+.center-page .code {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: var(--s2);
+}
+.center-page p { color: var(--text-muted); margin-bottom: var(--s3); }

@@ -5,8 +5,7 @@
 export const businessConfig = {
   name: "لفة سكر",
   nameEn: "LAFFET SOKKAR",
-  whatsappNumber: "201025146285",
-  whatsappDisplay: "+20 102 514 6285",
+  whatsappNumber: "201025146285", /* used only inside wa.me links; never printed on the page */
   currency: "EGP",
   whatsappEnabled: true,
 };
