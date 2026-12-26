@@ -1,95 +1,51 @@
-# Laffet Sokkar
+# لفة سكر — Laffet Sokkar
 
-A responsive, Arabic-language website for a homemade cinnamon roll business. Visitors can browse the menu, view bakery photos, and order through WhatsApp.
+A one-page Arabic website for a home bakery in Egypt: the menu with prices, a photo gallery, opening hours and delivery notes, and ordering straight through WhatsApp.
 
-**Live website:** [https://lafet-sokar.vercel.app/](https://lafet-sokar.vercel.app/)
+**Live site:** https://laffet-sokkar.vercel.app
 
-![Illustrative cinnamon roll photography](public/images/hero-cinnamon-rolls.webp)
+## Stack
 
-## Website Preview
+- Plain HTML, CSS and JavaScript (ES modules). No framework, no build step, no dependencies.
+- Cairo from Google Fonts; photos are local WebP files under `public/images`, with smaller variants for phones.
+- Orders are `wa.me` links built from the number in `src/config/business.js`. There is no backend and no database.
+- Hosted on Vercel as a static site. `vercel.json` sets the security headers and serves `404.html` with a real 404 status for unknown paths.
 
-### Desktop
+## Run it locally
 
-![Desktop homepage](screenshots/desktop-1440-hero.png)
-
-[View the full desktop page](screenshots/desktop-1440-full.png)
-
-## Features
-
-- Arabic right-to-left layout that adapts to different screen sizes.
-- Navigation to the menu, brand information, gallery, and contact sections.
-- Product cards with photos, descriptions, prices, and WhatsApp ordering links.
-- A photo gallery and contact information covering location, opening hours, and delivery.
-- A mobile navigation menu and floating WhatsApp button.
-- A customer reviews section that displays a placeholder until reviews are available.
-The photos are illustrative stock images and may differ from the actual products. See the [image manifest](IMAGE-MANIFEST.md) for sources, photographer credits, and licenses.
-
-## Run Locally
-
-The site uses HTML, CSS, and JavaScript ES modules. Start a local server from the project directory so module imports work correctly.
-
-Using Python
+The pages import ES modules, so serve them over HTTP instead of opening the files directly:
 
 ```bash
-python -m http.server 8080
+python3 -m http.server 8080
 ```
 
-Open [http://localhost:8080](http://localhost:8080). Press Ctrl+C in the terminal to stop the server.
+Then open http://localhost:8080. Nothing to install.
 
-Alternatively, using Node.js
+## Project layout
 
-```bash
-npx serve .
+```
+index.html              the page: hero, menu, about, gallery, reviews, contact
+privacy.html            privacy page
+404.html                not-found page served for unknown paths
+styles.css              all styles; design tokens at the top
+main.js                 renders the menu and gallery, wires the WhatsApp links and the mobile nav
+products.js             the menu: product names, descriptions, prices and image paths
+year.js                 writes the current year into the footer
+src/config/business.js  business name, WhatsApp number, message templates
+public/                 logo, icons, favicon and images
+vercel.json             security headers and 404 routing
+IMAGE-MANIFEST.md       where every photo came from and its licence
 ```
 
-Open the address printed in the terminal. No build step is required.
+## Editing
 
-## Project Structure
+- Menu and prices: the `PRODUCTS` array in `products.js`.
+- Gallery: the `GALLERY` array in the same file.
+- WhatsApp number: `whatsappNumber` in `src/config/business.js` (international format, no plus sign). Setting `whatsappEnabled` to false hides the ordering buttons and sends visitors to the contact section.
+- Location, hours and delivery text: the `CONTACT` object in `main.js`.
 
-| File or Directory | Purpose |
-| --- | --- |
-| [index.html](index.html) | Page structure, sections, and metadata. |
-| [styles.css](styles.css) | Colors, typography, and responsive layouts. |
-| [main.js](main.js) | Renders the menu and gallery, connects WhatsApp links, and controls mobile navigation and contact details. |
-| [products.js](products.js) | Product names, descriptions, prices, image paths, and gallery data. |
-| [src/config/business.js](src/config/business.js) | Business name, WhatsApp number, messages, and the WhatsApp enable setting. |
-| [public/images](public/images) | Local bakery photos, smaller image variants, and the social sharing image. |
-| [public](public) | Logo and site icons. |
-| [screenshots](screenshots) | Desktop website previews. |
-| [IMAGE-MANIFEST.md](IMAGE-MANIFEST.md) | Image credits, licenses, and replacement guidance. |
-| [vercel.json](vercel.json) | Vercel deployment configuration. |
+The photos are illustrative stock images, not photos of the business. `IMAGE-MANIFEST.md` records the source and licence of each one.
 
-## Customize the Site
+## Deploy
 
-### Products and Prices
-
-Edit the `PRODUCTS` array in `products.js`. Each product has an `id`, `name`, `desc`, `price`, image paths `img` and `img480`, and alternative text `alt`. Prices are displayed in Egyptian pounds.
-
-### Gallery Images
-
-Edit the `GALLERY` array in the same file. Each entry has a `src` path and an `alt` description. Add new images to `public/images` and update the image manifest with their source details.
-
-### WhatsApp
-
-In `src/config/business.js`, set `whatsappNumber` to the international number without the plus sign and update `whatsappDisplay` for the number shown to visitors. The `whatsappEnabled` setting controls ordering links. The site builds `wa.me` links and encodes Arabic messages automatically. When disabled, the floating button is hidden and order links lead to the contact section.
-
-### Contact Details and Styling
-
-Edit the `CONTACT` object in `main.js` to change the area, opening hours, and delivery information. Update the CSS variables at the beginning of `styles.css` to change the colors and spacing. Static text and navigation links are in `index.html`.
-
-## Deploy to Vercel
-
-Connect the repository to a Vercel project, or sign in and link the project using the Vercel CLI as needed, then run
-
-```bash
-vercel --prod
-```
-
-The `vercel.json` configuration uses the project root as the output directory. If the deployment domain changes, update the Open Graph URL and image URL in `index.html`.
-
-## Verification Checklist
-
-1. Open the site locally and confirm that the images and menu appear.
-2. Check desktop and mobile layouts and navigation.
-3. Open an order link and verify the phone number and product name in the message before sending it.
-4. Review prices, contact details, and image credits before publishing.
+The site is deployed on Vercel from this repository. Run `vercel --prod` from the project root to publish a new build.
