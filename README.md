@@ -4,10 +4,27 @@ A one-page Arabic website for a home bakery in Egypt: the menu with prices, a ph
 
 **Live site:** https://laffet-sokkar.vercel.app
 
+## Screenshots
+
+The live site on a desktop and at a 390px phone width:
+
+<table>
+<tr>
+<td width="70%"><img src="screenshots/desktop-home.webp" alt="The home page on a desktop: hero with the cinnamon rolls photo, Arabic navigation and the order button" width="100%"></td>
+<td width="30%"><img src="screenshots/mobile-home.webp" alt="The same home page at a 390px phone width" width="100%"></td>
+</tr>
+<tr>
+<td><em>Desktop: the hero, the order button and the start of the "why us" cards.</em></td>
+<td><em>Phone: the same page, with the collapsed menu.</em></td>
+</tr>
+</table>
+
+Taken from the live deployment at https://laffet-sokkar.vercel.app.
+
 ## Stack
 
 - Plain HTML, CSS and JavaScript (ES modules). No framework, no build step, no dependencies.
-- Cairo from Google Fonts; photos are local WebP files under `public/images`, with smaller variants for phones.
+- Cairo is self-hosted under `public/fonts` (one variable file per subset, preloaded), so the page makes no third-party requests; photos are local WebP files under `public/images`, with smaller variants for phones.
 - Orders are `wa.me` links built from the number in `src/config/business.js`. There is no backend and no database.
 - Hosted on Vercel as a static site. `vercel.json` sets the security headers and serves `404.html` with a real 404 status for unknown paths.
 
